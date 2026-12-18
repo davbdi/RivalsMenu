@@ -2,14 +2,13 @@ package com.davbid.rivalsmenu;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RenderGuiEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(
     modid = RivalsMenu.MOD_ID,
-    value = Dist.CLIENT
+    value = net.minecraftforge.api.distmarker.Dist.CLIENT
 )
 public class HudOverlay {
 
@@ -17,16 +16,16 @@ public class HudOverlay {
     public static void render(RenderGuiEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
 
-        if (mc.player == null || mc.options.hideGui) {
+        if (mc.player == null || mc.screen != null) {
             return;
         }
 
-        GuiGraphics gui = event.getGuiGraphics();
+        GuiGraphics graphics = event.getGuiGraphics();
 
         int screenWidth = mc.getWindow().getGuiScaledWidth();
         int screenHeight = mc.getWindow().getGuiScaledHeight();
 
-        String[] buttons = {
+        String[] names = {
             "Инвентарь [I]",
             "Магазин [K]",
             "Подарки [P]",
@@ -34,41 +33,32 @@ public class HudOverlay {
             "Настройки [J]"
         };
 
-        int buttonWidth = 78;
-        int buttonHeight = 22;
-        int gap = 5;
+        boolean[] visible = {
+            HudSettings.showInventory,
+            HudSettings.showShop,
+            HudSettings.showGifts,
+            HudSettings.showLeaderboard,
+            HudSettings.showSettings
+        };
 
-        int totalWidth = buttons.length * buttonWidth
-                + (buttons.length - 1) * gap;
+        int x = 8;
+        int y = screenHeight - 30;
 
-        int startX = (screenWidth - totalWidth) / 2;
-        int y = screenHeight - 60;
+        for (int i = 0; i < names.length; i++) {
+            if (!visible[i]) continue;
 
-        for (int i = 0; i < buttons.length; i++) {
-            int x = startX + i * (buttonWidth + gap);
+            int width = mc.font.width(names[i]) + 14;
 
-            gui.fill(
-                x, y,
-                x + buttonWidth, y + buttonHeight,
-                0xDD211A35
-            );
-
-            gui.fill(
-                x, y,
-                x + buttonWidth, y + 2,
-                0xFF9B55FF
-            );
-
-            int textWidth = mc.font.width(buttons[i]);
-
-            gui.drawString(
+            graphics.fill(x, y, x + width, y + 22, 0xDD39245C);
+            graphics.drawCenteredString(
                 mc.font,
-                buttons[i],
-                x + (buttonWidth - textWidth) / 2,
-                y + 8,
-                0xFFFFFFFF,
-                false
+                names[i],
+                x + width / 2,
+                y + 7,
+                0xFFFFFFFF
             );
+
+            x += width + 5;
         }
     }
 }
