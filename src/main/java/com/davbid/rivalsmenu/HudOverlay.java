@@ -16,22 +16,19 @@ public class HudOverlay {
     public static void render(RenderGuiEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
 
-        if (mc.player == null || mc.screen != null) {
-            return;
-        }
+        if (mc.player == null || mc.screen != null) return;
 
-        GuiGraphics graphics = event.getGuiGraphics();
+        GuiGraphics g = event.getGuiGraphics();
 
         int screenWidth = mc.getWindow().getGuiScaledWidth();
         int screenHeight = mc.getWindow().getGuiScaledHeight();
 
-        String[] names = {
-            "Инвентарь [I]",
-            "Магазин [K]",
-            "Подарки [P]",
-            "Топ [M]",
-            "Настройки [J]"
-        };
+        int size = 30;
+        int gap = 7;
+        int totalWidth = size * 5 + gap * 4;
+
+        int startX = (screenWidth - totalWidth) / 2;
+        int y = screenHeight - 42;
 
         boolean[] visible = {
             HudSettings.showInventory,
@@ -41,24 +38,25 @@ public class HudOverlay {
             HudSettings.showSettings
         };
 
-        int x = 8;
-        int y = screenHeight - 30;
+        String[] symbols = {"I", "$", "G", "★", "⚙"};
 
-        for (int i = 0; i < names.length; i++) {
+        int x = startX;
+
+        for (int i = 0; i < 5; i++) {
             if (!visible[i]) continue;
 
-            int width = mc.font.width(names[i]) + 14;
+            g.fill(x, y, x + size, y + size, 0xFF21172F);
+            g.fill(x + 2, y + 2, x + size - 2, y + size - 2, 0xFF493263);
 
-            graphics.fill(x, y, x + width, y + 22, 0xDD39245C);
-            graphics.drawCenteredString(
+            g.drawCenteredString(
                 mc.font,
-                names[i],
-                x + width / 2,
-                y + 7,
+                symbols[i],
+                x + size / 2,
+                y + 10,
                 0xFFFFFFFF
             );
 
-            x += width + 5;
+            x += size + gap;
         }
     }
 }
