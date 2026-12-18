@@ -1,0 +1,26 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="rivalsmenu"
+version="1.0.0"
+displayName="Rivals Menu"
+authors="Davbid"
+description='''
+Rivals Menu - Minecraft inventory, shop and player interface.
+'''
+
+[[dependencies.rivalsmenu]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.rivalsmenu]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="BOTH"
