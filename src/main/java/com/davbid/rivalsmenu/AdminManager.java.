@@ -1,0 +1,35 @@
+package com.davbid.rivalsmenu;
+
+import java.util.UUID;
+
+public class AdminManager {
+
+    private static UUID owner;
+
+    public static void setOwner(UUID player) {
+        if (owner == null) {
+            owner = player;
+        }
+    }
+
+    public static boolean isAdmin(UUID player) {
+        return owner != null && owner.equals(player);
+    }
+
+    public static boolean addMoney(UUID admin, UUID target, int amount) {
+        if (!isAdmin(admin) || amount <= 0) {
+            return false;
+        }
+
+        PlayerData.add(target, amount);
+        return true;
+    }
+
+    public static boolean removeMoney(UUID admin, UUID target, int amount) {
+        if (!isAdmin(admin) || amount <= 0) {
+            return false;
+        }
+
+        return PlayerData.spend(target, amount);
+    }
+}
